@@ -1,6 +1,6 @@
 cask "wattline" do
-  version "1.0.0"
-  sha256 "ce69875ea97858f9a9538b2f14b7fef240cd2be3bc61976b825298062e1dca55"
+  version "1.0.1"
+  sha256 "62de04dbef539359343bd14e98889aef2bb8c6146e7597acbd51e8e1c86212ee"
 
   url "https://github.com/markuskreitzer/wattline/releases/download/v#{version}/Wattline-#{version}-arm64.zip"
   name "Wattline"

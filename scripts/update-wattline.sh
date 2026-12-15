@@ -17,6 +17,7 @@ codesign --verify --strict "$app"
 [[ $(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist") == "$version" ]]
 [[ $(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist") == local.wattline.meter ]]
 [[ $(lipo -archs "$app/Contents/MacOS/Wattline") == arm64 ]]
+[[ $(xcrun vtool -show-build "$app/Contents/MacOS/Wattline" | awk '$1=="minos" {print $2}') == 14.0 ]]
 cat > Casks/wattline.rb <<RUBY
 cask "wattline" do
   version "$version"
