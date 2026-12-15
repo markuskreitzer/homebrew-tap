@@ -8,7 +8,7 @@ cask "wattline" do
   homepage "https://github.com/markuskreitzer/wattline"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Wattline.app"
 end
