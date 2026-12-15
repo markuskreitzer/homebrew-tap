@@ -1,0 +1,26 @@
+name: Homebrew
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-26
+    timeout-minutes: 12
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - name: Install the published cask
+        run: |
+          mkdir -p "$RUNNER_TEMP/Applications"
+          brew install --cask --appdir="$RUNNER_TEMP/Applications" markuskreitzer/tap/wattline
+          app="$RUNNER_TEMP/Applications/Wattline.app"
+          codesign --verify --strict "$app"
+          [[ $(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist") == local.wattline.meter ]]
+          [[ $(lipo -archs "$app/Contents/MacOS/Wattline") == arm64 ]]
+          brew uninstall --cask wattline
+          [[ ! -e "$app" ]]
